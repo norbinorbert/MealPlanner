@@ -37,12 +37,12 @@ class _MealPlanGeneratorScreenState
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(AppDimensions.contentPaddingLarge),
         child: Column(
-          spacing: AppDimensions.contentPaddingLarge,
+          spacing: AppDimensions.itemSpacingLarge,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             const Text('Meal Plan Generator', style: AppTypography.title),
             Column(
-              spacing: AppDimensions.contentPadding,
+              spacing: AppDimensions.itemSpacingLarge,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 const Text('Plan preferences', style: AppTypography.title),
@@ -191,7 +191,7 @@ class _GenerationError extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.all(AppDimensions.contentPadding),
         child: Column(
-          spacing: AppDimensions.contentPaddingSmall,
+          spacing: AppDimensions.itemSpacingSmall,
           children: [
             Text(
               message,
@@ -214,12 +214,12 @@ class _MealPlanResult extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
-      spacing: AppDimensions.contentPaddingSmall,
+      spacing: AppDimensions.itemSpacingSmall,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text('${mealPlan.diet.label} meal plan', style: AppTypography.title),
         Column(
-          spacing: AppDimensions.contentPadding,
+          spacing: AppDimensions.itemSpacingLarge,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             for (final day in mealPlan.days)
