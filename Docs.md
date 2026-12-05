@@ -1,5 +1,9 @@
 # Meal Planner Documentation
 
+## Figma Link
+
+https://www.figma.com/design/dpqSJqSrWNiEkJKe2o6pWe/Meal-Planner-App-UI-Kit--Community-?node-id=2-2&p=f&t=Y3EGBHprZDsXNxLR-0
+
 ## Project structure
 
 ```text
