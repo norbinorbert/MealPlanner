@@ -8,7 +8,7 @@ https://www.figma.com/design/dpqSJqSrWNiEkJKe2o6pWe/Meal-Planner-App-UI-Kit--Com
 
 ```text
 lib/
-  main.dart                          # app entry point and MaterialApp setup
+  main.dart                          # app entry point and two-tab navigation shell
   core/
     network/
       dio_client.dart               # central TheMealDB HTTP client configuration
@@ -25,6 +25,15 @@ lib/
     home/
       home_screen.dart              # main home screen composition
       recipe_card.dart              # tappable recipe card widget
+    meal_plan/
+      data/
+        meal_plan_repository.dart    # generates and validates meal plan data
+        mock_ai_meal_plan_service.dart # mock AI service contract and implementation
+      domain/
+        meal_plan.dart               # diet, meal plan, day, and planned meal models
+      presentation/
+        meal_plan_generator_screen.dart # preference form and generated plan results
+        meal_plan_providers.dart      # Riverpod service, repository, and state providers
     recipes/
       data/
         recipe_dto.dart             # API JSON representation
@@ -48,6 +57,19 @@ the immutable `Recipe` domain model used by the UI.
 The home screen exposes the repository result through `recipeListProvider` and
 handles loading, success, empty, error, and retry states. Shared favorite recipe
 IDs are managed by `favoriteProvider`, keeping the home and details screens in sync.
+
+The meal plan generator uses `MealPlanNotifier` and `mealPlanProvider` to expose
+loading, success, and error states. The notifier calls `MealPlanRepository`,
+which delegates generation to the injectable `AiMealPlanService` and validates
+the returned JSON before creating `MealPlan`, `MealPlanDay`, and `PlannedMeal`
+domain objects. The default service is `MockAiMealPlanService`; a real AI
+integration is not configured.
+
+The generator lets users choose Regular, Vegetarian, or Vegan; 1, 3, or 7 days;
+2 or 3 meals per day; and comma-separated excluded ingredients. Generation
+disables the form controls and button while loading. Results are grouped by day
+and meal. Invalid day counts, meal counts, day numbers, or missing meal fields
+are surfaced as errors with a retry action.
 
 ## API integration
 
@@ -80,7 +102,13 @@ remain available after an application restart.
 
 ## Navigation
 
-`MyApp` initializes Riverpod with `ProviderScope` and starts from `HomeScreen` in
-`main.dart`. Each `RecipeCard` navigates to `RecipeDetailsScreen` using
-`Navigator.of(context).push(...)`. The app uses a straightforward stack-based
-navigation approach with no named routes.
+`MyApp` initializes Riverpod with `ProviderScope` and starts at
+`MainNavigationScreen` in `main.dart`. The Today tab displays `HomeScreen`;
+Meal Plan displays `MealPlanGeneratorScreen`. An `IndexedStack` keeps both
+screens mounted, and the shared bottom navigation remains visible on both.
+System back from Meal Plan returns to Today; system back from Today exits the
+app. The Grocery List and Chat entries are currently placeholders.
+
+Each `RecipeCard` opens `RecipeDetailsScreen` using
+`Navigator.of(context).push(...)`. The app uses stack-based navigation with no
+named routes.
