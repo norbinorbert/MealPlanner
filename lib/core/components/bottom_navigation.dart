@@ -5,21 +5,39 @@ import '../theme/typography.dart';
 import '../theme/dimensions.dart';
 
 class BottomNavigation extends StatelessWidget {
-  const BottomNavigation({super.key});
+  const BottomNavigation({super.key, this.onItemTap, this.selectedIndex = 0});
+
+  final ValueChanged<int>? onItemTap;
+  final int selectedIndex;
 
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.all(AppDimensions.contentPaddingSmall),
       child: Row(
-        children: const [
-          NavigationItem(icon: Icons.wb_sunny_outlined, label: 'Today'),
-          NavigationItem(icon: Icons.restaurant_menu, label: 'Meal Plan'),
+        children: [
+          NavigationItem(
+            icon: Icons.wb_sunny_outlined,
+            label: 'Today',
+            selected: selectedIndex == 0,
+            onTap: onItemTap == null ? null : () => onItemTap!(0),
+          ),
+          NavigationItem(
+            icon: Icons.restaurant_menu,
+            label: 'Meal Plan',
+            selected: selectedIndex == 1,
+            onTap: onItemTap == null ? null : () => onItemTap!(1),
+          ),
           NavigationItem(
             icon: Icons.shopping_basket_outlined,
             label: 'Grocery List',
+            onTap: onItemTap == null ? null : () => onItemTap!(2),
           ),
-          NavigationItem(icon: Icons.chat_bubble_outline, label: 'Chat'),
+          NavigationItem(
+            icon: Icons.chat_bubble_outline,
+            label: 'Chat',
+            onTap: onItemTap == null ? null : () => onItemTap!(3),
+          ),
         ],
       ),
     );
@@ -27,16 +45,24 @@ class BottomNavigation extends StatelessWidget {
 }
 
 class NavigationItem extends StatelessWidget {
-  const NavigationItem({super.key, required this.icon, required this.label});
+  const NavigationItem({
+    super.key,
+    required this.icon,
+    required this.label,
+    this.onTap,
+    this.selected = false,
+  });
 
   final IconData icon;
   final String label;
+  final VoidCallback? onTap;
+  final bool selected;
 
   @override
   Widget build(BuildContext context) {
     return Expanded(
       child: InkWell(
-        onTap: () {},
+        onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.symmetric(
             vertical: AppDimensions.contentPaddingSmall,
@@ -48,11 +74,16 @@ class NavigationItem extends StatelessWidget {
               Icon(
                 icon,
                 size: AppDimensions.iconSizeMedium,
-                color: AppColors.content,
+                color: selected ? AppColors.accent : AppColors.content,
               ),
               FittedBox(
                 fit: BoxFit.scaleDown,
-                child: Text(label, style: AppTypography.bodyLarge),
+                child: Text(
+                  label,
+                  style: AppTypography.bodyLarge.copyWith(
+                    color: selected ? AppColors.accent : AppColors.content,
+                  ),
+                ),
               ),
             ],
           ),
