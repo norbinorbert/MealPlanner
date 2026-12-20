@@ -1,81 +1,116 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../core/components/error_view.dart';
 import '../../../core/components/meal_planner_icon_button.dart';
+import '../../../core/network/api_exception.dart';
+import '../../../core/routing/app_routes.dart';
 import '../../../core/theme/colors.dart';
 import '../../../core/theme/dimensions.dart';
 import '../../../core/theme/typography.dart';
-import '../models/recipe.dart';
+import '../domain/recipe.dart';
 import 'recipe_providers.dart';
 
 class RecipeDetailsScreen extends ConsumerWidget {
-  const RecipeDetailsScreen({super.key, required this.recipe});
+  const RecipeDetailsScreen({super.key, required this.recipeId});
+
+  /// ID of the recipe to show, taken from the route.
+  final String recipeId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final recipe = ref.watch(recipeByIdProvider(recipeId));
+    return Scaffold(
+      backgroundColor: AppColors.surface,
+      body: recipe.when(
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (error, _) => SafeArea(
+          child: ErrorView(
+            message: describeError(
+              error,
+              fallback: 'Could not load the recipe.',
+            ),
+            onRetry: () => ref.read(recipeCatalogProvider.notifier).refresh(),
+          ),
+        ),
+        data: (recipe) => recipe == null
+            ? SafeArea(
+                child: ErrorView(
+                  message: 'This recipe is not available.',
+                  retryLabel: 'Go to Today',
+                  onRetry: () => context.go(AppRoutes.home),
+                ),
+              )
+            : _RecipeDetails(recipe: recipe),
+      ),
+    );
+  }
+}
+
+class _RecipeDetails extends ConsumerWidget {
+  const _RecipeDetails({required this.recipe});
 
   final Recipe recipe;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final isFavorite =
-        ref.watch(favoriteProvider).value?.contains(recipe.id) ?? false;
-    return Scaffold(
-      backgroundColor: AppColors.surface,
-      body: SafeArea(
-        top: false,
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            return Stack(
-              fit: StackFit.expand,
-              children: [
-                Positioned(
-                  top: 0,
-                  left: 0,
-                  right: 0,
-                  height:
-                      constraints.maxHeight *
-                      AppDimensions.recipeArtworkHeightFactor,
-                  child: _RecipeArtwork(recipe: recipe),
+    final isFavorite = ref.watch(
+      favoriteProvider.select(
+        (favorites) => favorites.value?.contains(recipe.id) ?? false,
+      ),
+    );
+    return SafeArea(
+      top: false,
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          return Stack(
+            fit: StackFit.expand,
+            children: [
+              Positioned(
+                top: 0,
+                left: 0,
+                right: 0,
+                height:
+                    constraints.maxHeight *
+                    AppDimensions.recipeArtworkHeightFactor,
+                child: _RecipeArtwork(recipe: recipe),
+              ),
+              Positioned(
+                top:
+                    MediaQuery.paddingOf(context).top +
+                    AppDimensions.contentPaddingSmall,
+                left: AppDimensions.itemSpacingMedium,
+                right: AppDimensions.itemSpacingMedium,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    MealPlannerIconButton(
+                      icon: Icons.arrow_back,
+                      tooltip: 'Back',
+                      onPressed: () => Navigator.of(context).maybePop(),
+                    ),
+                    MealPlannerIconButton(
+                      icon: isFavorite ? Icons.favorite : Icons.favorite_border,
+                      tooltip: isFavorite
+                          ? 'Remove from favorites'
+                          : 'Add to favorites',
+                      onPressed: () =>
+                          ref.read(favoriteProvider.notifier).toggle(recipe.id),
+                    ),
+                  ],
                 ),
-                Positioned(
-                  top:
-                      MediaQuery.paddingOf(context).top +
-                      AppDimensions.contentPaddingSmall,
-                  left: AppDimensions.itemSpacingMedium,
-                  right: AppDimensions.itemSpacingMedium,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      MealPlannerIconButton(
-                        icon: Icons.arrow_back,
-                        tooltip: 'Back',
-                        onPressed: () => Navigator.of(context).maybePop(),
-                      ),
-                      MealPlannerIconButton(
-                        icon: isFavorite
-                            ? Icons.favorite
-                            : Icons.favorite_border,
-                        tooltip: isFavorite
-                            ? 'Remove from favorites'
-                            : 'Add to favorites',
-                        onPressed: () => ref
-                            .read(favoriteProvider.notifier)
-                            .toggle(recipe.id),
-                      ),
-                    ],
-                  ),
-                ),
-                Positioned(
-                  top:
-                      constraints.maxHeight *
-                      AppDimensions.recipeSheetTopFactor,
-                  left: 0,
-                  right: 0,
-                  bottom: 0,
-                  child: _RecipeDetailsSheet(recipe: recipe),
-                ),
-              ],
-            );
-          },
-        ),
+              ),
+              Positioned(
+                top: constraints.maxHeight * AppDimensions.recipeSheetTopFactor,
+                left: 0,
+                right: 0,
+                bottom: 0,
+                child: _RecipeDetailsSheet(recipe: recipe),
+              ),
+            ],
+          );
+        },
       ),
     );
   }
@@ -150,7 +185,11 @@ class _RecipeDetailsSheet extends StatelessWidget {
                           style: AppTypography.title,
                         ),
                         Text(
-                          '${recipe.mealType} / ${recipe.prepTimeMinutes} mins',
+                          [
+                            recipe.mealType,
+                            if (recipe.prepTimeMinutes != null)
+                              '${recipe.prepTimeMinutes} mins',
+                          ].join(' / '),
                           style: AppTypography.bodySmallEmphasis.copyWith(
                             color: AppColors.contentSecondary,
                           ),
@@ -173,18 +212,21 @@ class _RecipeDetailsSheet extends StatelessWidget {
             child: Row(
               children: [
                 _NutritionItem(
-                  value: '${nutrition.energyKcal} kcal',
+                  value: _nutritionValue(nutrition.energyKcal, 'kcal'),
                   label: 'Energy',
                 ),
                 _NutritionItem(
-                  value: '${nutrition.proteinGrams} g',
+                  value: _nutritionValue(nutrition.proteinGrams, 'g'),
                   label: 'Protein',
                 ),
                 _NutritionItem(
-                  value: '${nutrition.carbohydrateGrams} g',
+                  value: _nutritionValue(nutrition.carbohydrateGrams, 'g'),
                   label: 'Carbs',
                 ),
-                _NutritionItem(value: '${nutrition.fatGrams} g', label: 'Fat'),
+                _NutritionItem(
+                  value: _nutritionValue(nutrition.fatGrams, 'g'),
+                  label: 'Fat',
+                ),
               ],
             ),
           ),
@@ -197,19 +239,25 @@ class _RecipeDetailsSheet extends StatelessWidget {
             ),
             child: Row(
               children: [
-                Row(
-                  spacing: AppDimensions.itemSpacing,
-                  children: [
-                    const Text('Ingredients', style: AppTypography.emphasis),
-                    Text(
-                      '${recipe.servings} serves',
-                      style: AppTypography.bodySmall.copyWith(
-                        color: AppColors.contentSecondary,
-                      ),
-                    ),
-                  ],
+                Expanded(
+                  child: Row(
+                    spacing: AppDimensions.itemSpacing,
+                    children: [
+                      const Text('Ingredients', style: AppTypography.emphasis),
+                      if (recipe.servings != null)
+                        Flexible(
+                          child: Text(
+                            '${recipe.servings} serves',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppTypography.bodySmall.copyWith(
+                              color: AppColors.contentSecondary,
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
                 ),
-                const Spacer(),
                 _ServingButton(
                   icon: Icons.remove,
                   tooltip: 'Decrease servings',
@@ -279,6 +327,11 @@ class _RecipeDetailsSheet extends StatelessWidget {
       ),
     );
   }
+}
+
+/// A nutrition value with its unit, or a dash when the value is unknown.
+String _nutritionValue(int? value, String unit) {
+  return value == null ? '–' : '$value $unit';
 }
 
 class _NutritionItem extends StatelessWidget {

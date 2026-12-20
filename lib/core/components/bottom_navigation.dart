@@ -30,12 +30,14 @@ class BottomNavigation extends StatelessWidget {
           ),
           NavigationItem(
             icon: Icons.shopping_basket_outlined,
-            label: 'Grocery List',
+            label: 'Shopping List',
+            selected: selectedIndex == 2,
             onTap: onItemTap == null ? null : () => onItemTap!(2),
           ),
           NavigationItem(
-            icon: Icons.chat_bubble_outline,
-            label: 'Chat',
+            icon: Icons.tune,
+            label: 'Preferences',
+            selected: selectedIndex == 3,
             onTap: onItemTap == null ? null : () => onItemTap!(3),
           ),
         ],

@@ -1,11 +1,18 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../core/network/api_exception.dart';
+import '../../../core/routing/app_routes.dart';
 import '../../../core/theme/colors.dart';
 import '../../../core/theme/dimensions.dart';
 import '../../../core/theme/typography.dart';
+import '../../preferences/domain/user_preferences.dart';
+import '../../preferences/presentation/preferences_providers.dart';
 import '../domain/meal_plan.dart';
+import 'meal_plan_options_form.dart';
 import 'meal_plan_providers.dart';
+import 'meal_plan_view.dart';
 
 class MealPlanGeneratorScreen extends ConsumerStatefulWidget {
   const MealPlanGeneratorScreen({super.key});
@@ -23,9 +30,33 @@ class _MealPlanGeneratorScreenState
   final _excludedIngredientsController = TextEditingController();
 
   @override
+  void initState() {
+    super.initState();
+    // The form starts from the stored preferences and follows later changes
+    // to them. Edits made here apply to one generation only.
+    ref.listenManual(userPreferencesProvider, (previous, next) {
+      final preferences = next.value;
+      if (preferences != null && !identical(preferences, previous?.value)) {
+        _applyPreferences(preferences);
+      }
+    }, fireImmediately: true);
+  }
+
+  @override
   void dispose() {
     _excludedIngredientsController.dispose();
     super.dispose();
+  }
+
+  void _applyPreferences(UserPreferences preferences) {
+    setState(() {
+      _diet = preferences.diet;
+      _numberOfDays = preferences.numberOfDays;
+      _mealsPerDay = preferences.mealsPerDay;
+    });
+    _excludedIngredientsController.text = preferences.excludedIngredients.join(
+      ', ',
+    );
   }
 
   @override
@@ -40,119 +71,80 @@ class _MealPlanGeneratorScreenState
           spacing: AppDimensions.itemSpacingLarge,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const Text('Meal Plan Generator', style: AppTypography.title),
-            Column(
-              spacing: AppDimensions.itemSpacingLarge,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
+            Row(
               children: [
-                const Text('Plan preferences', style: AppTypography.title),
-                Column(
-                  spacing: AppDimensions.itemSpacingSmall,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    const Text('Diet', style: AppTypography.emphasis),
-                    SegmentedButton<MealDiet>(
-                      segments: MealDiet.values
-                          .map(
-                            (diet) => ButtonSegment<MealDiet>(
-                              value: diet,
-                              label: Text(diet.label),
-                            ),
-                          )
-                          .toList(),
-                      selected: {_diet},
-                      onSelectionChanged: isGenerating
-                          ? null
-                          : (selection) {
-                              setState(() => _diet = selection.first);
-                            },
-                    ),
-                  ],
-                ),
-                Column(
-                  spacing: AppDimensions.itemSpacingSmall,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    const Text('Number of days', style: AppTypography.emphasis),
-                    SegmentedButton<int>(
-                      segments: const [
-                        ButtonSegment(value: 1, label: Text('1')),
-                        ButtonSegment(value: 3, label: Text('3')),
-                        ButtonSegment(value: 7, label: Text('7')),
-                      ],
-                      selected: {_numberOfDays},
-                      onSelectionChanged: isGenerating
-                          ? null
-                          : (selection) {
-                              setState(() => _numberOfDays = selection.first);
-                            },
-                    ),
-                  ],
-                ),
-                Column(
-                  spacing: AppDimensions.itemSpacingSmall,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    const Text('Meals per day', style: AppTypography.emphasis),
-                    SegmentedButton<int>(
-                      segments: const [
-                        ButtonSegment(value: 2, label: Text('2')),
-                        ButtonSegment(value: 3, label: Text('3')),
-                      ],
-                      selected: {_mealsPerDay},
-                      onSelectionChanged: isGenerating
-                          ? null
-                          : (selection) {
-                              setState(() => _mealsPerDay = selection.first);
-                            },
-                    ),
-                  ],
-                ),
-                TextField(
-                  controller: _excludedIngredientsController,
-                  enabled: !isGenerating,
-                  decoration: const InputDecoration(
-                    labelText: 'Excluded ingredients',
-                    hintText: 'For example: nuts, dairy, shellfish',
-                    border: OutlineInputBorder(),
+                const Expanded(
+                  child: Text(
+                    'Meal Plan Generator',
+                    style: AppTypography.title,
                   ),
                 ),
-                SizedBox(
-                  height: AppDimensions.cookingButtonHeight,
-                  child: FilledButton(
-                    onPressed: isGenerating ? null : _generate,
-                    style: FilledButton.styleFrom(
-                      backgroundColor: AppColors.accent,
-                      foregroundColor: AppColors.surface,
-                    ),
-                    child: isGenerating
-                        ? const SizedBox(
-                            width: AppDimensions.iconSizeMedium,
-                            height: AppDimensions.iconSizeMedium,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          )
-                        : const Text('Generate Meal Plan'),
-                  ),
-                ),
-                result.when(
-                  loading: () => const Text(
-                    'Generating your meal plan...',
-                    textAlign: TextAlign.center,
-                  ),
-                  error: (error, _) => _GenerationError(
-                    message: error is FormatException
-                        ? error.message
-                        : 'Could not generate the meal plan. Please try again.',
-                    onRetry: _generate,
-                  ),
-                  data: (mealPlan) {
-                    if (mealPlan == null) {
-                      return const SizedBox.shrink();
-                    }
-                    return _MealPlanResult(mealPlan: mealPlan);
-                  },
+                TextButton.icon(
+                  onPressed: () => context.go(AppRoutes.savedMealPlans),
+                  icon: const Icon(Icons.bookmarks_outlined),
+                  label: const Text('Saved plans'),
                 ),
               ],
+            ),
+            const Text('Plan preferences', style: AppTypography.title),
+            MealPlanOptionsForm(
+              diet: _diet,
+              numberOfDays: _numberOfDays,
+              mealsPerDay: _mealsPerDay,
+              enabled: !isGenerating,
+              onDietChanged: (diet) => setState(() => _diet = diet),
+              onNumberOfDaysChanged: (days) {
+                setState(() => _numberOfDays = days);
+              },
+              onMealsPerDayChanged: (meals) {
+                setState(() => _mealsPerDay = meals);
+              },
+            ),
+            TextField(
+              controller: _excludedIngredientsController,
+              enabled: !isGenerating,
+              decoration: const InputDecoration(
+                labelText: 'Excluded ingredients',
+                hintText: 'For example: nuts, dairy, shellfish',
+                border: OutlineInputBorder(),
+              ),
+            ),
+            SizedBox(
+              height: AppDimensions.cookingButtonHeight,
+              child: FilledButton(
+                onPressed: isGenerating ? null : _generate,
+                style: FilledButton.styleFrom(
+                  backgroundColor: AppColors.accent,
+                  foregroundColor: AppColors.surface,
+                ),
+                child: isGenerating
+                    ? const SizedBox(
+                        width: AppDimensions.iconSizeMedium,
+                        height: AppDimensions.iconSizeMedium,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Text('Generate Meal Plan'),
+              ),
+            ),
+            result.when(
+              loading: () => const Text(
+                'Generating your meal plan...',
+                textAlign: TextAlign.center,
+              ),
+              error: (error, _) => _GenerationError(
+                message: describeError(
+                  error,
+                  fallback:
+                      'Could not generate the meal plan. Please try again.',
+                ),
+                onRetry: _generate,
+              ),
+              data: (mealPlan) {
+                if (mealPlan == null) {
+                  return const SizedBox.shrink();
+                }
+                return _MealPlanResult(mealPlan: mealPlan);
+              },
             ),
           ],
         ),
@@ -161,19 +153,15 @@ class _MealPlanGeneratorScreenState
   }
 
   void _generate() {
-    final excludedIngredients = _excludedIngredientsController.text
-        .split(',')
-        .map((ingredient) => ingredient.trim())
-        .where((ingredient) => ingredient.isNotEmpty)
-        .toList();
-
     ref
         .read(mealPlanProvider.notifier)
         .generate(
           diet: _diet,
           numberOfDays: _numberOfDays,
           mealsPerDay: _mealsPerDay,
-          excludedIngredients: excludedIngredients,
+          excludedIngredients: parseIngredientList(
+            _excludedIngredientsController.text,
+          ),
         );
   }
 }
@@ -206,61 +194,41 @@ class _GenerationError extends StatelessWidget {
   }
 }
 
-class _MealPlanResult extends StatelessWidget {
+/// The generated plan with the actions to keep it or shop for it.
+class _MealPlanResult extends ConsumerWidget {
   const _MealPlanResult({required this.mealPlan});
 
   final MealPlan mealPlan;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final isSaved = ref.watch(
+      savedMealPlansProvider.select(
+        (plans) =>
+            plans.value?.any((saved) => identical(saved.plan, mealPlan)) ??
+            false,
+      ),
+    );
     return Column(
-      spacing: AppDimensions.itemSpacingSmall,
-      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: AppDimensions.itemSpacingMedium,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text('${mealPlan.diet.label} meal plan', style: AppTypography.title),
-        Column(
-          spacing: AppDimensions.itemSpacingLarge,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+        MealPlanView(mealPlan: mealPlan),
+        Wrap(
+          spacing: AppDimensions.itemSpacing,
+          runSpacing: AppDimensions.itemSpacing,
           children: [
-            for (final day in mealPlan.days)
-              Card(
-                margin: EdgeInsets.zero,
-                color: AppColors.surfaceSecondary,
-                child: Padding(
-                  padding: const EdgeInsets.all(AppDimensions.contentPadding),
-                  child: Column(
-                    spacing: AppDimensions.itemSpacingSmall,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Day ${day.dayNumber}',
-                        style: AppTypography.emphasis,
-                      ),
-                      for (final meal in day.meals)
-                        Row(
-                          spacing: AppDimensions.itemSpacing,
-                          children: [
-                            SizedBox(
-                              width: 82,
-                              child: Text(
-                                meal.mealType,
-                                style: AppTypography.bodySmall.copyWith(
-                                  color: AppColors.contentSecondary,
-                                ),
-                              ),
-                            ),
-                            Expanded(
-                              child: Text(
-                                meal.name,
-                                style: AppTypography.bodyLarge,
-                              ),
-                            ),
-                          ],
-                        ),
-                    ],
-                  ),
-                ),
-              ),
+            OutlinedButton.icon(
+              onPressed: isSaved
+                  ? null
+                  : () => ref
+                        .read(savedMealPlansProvider.notifier)
+                        .save(mealPlan),
+              icon: Icon(isSaved ? Icons.bookmark_added : Icons.bookmark_add),
+              label: Text(isSaved ? 'Saved' : 'Save plan'),
+            ),
+            AddToShoppingListButton(mealPlan: mealPlan),
           ],
         ),
       ],

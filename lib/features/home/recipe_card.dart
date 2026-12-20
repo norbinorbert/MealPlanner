@@ -1,8 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
-import '../recipes/models/recipe.dart';
-import '../recipes/presentation/recipe_details_screen.dart';
+import '../recipes/domain/recipe.dart';
+import '../../core/routing/app_routes.dart';
 import '../../core/theme/colors.dart';
 import '../../core/theme/dimensions.dart';
 import '../../core/theme/typography.dart';
@@ -15,20 +16,26 @@ class RecipeCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final isFavorite =
-        ref.watch(favoriteProvider).value?.contains(recipe.id) ?? false;
+    // Watching only this recipe's flag means a card is rebuilt when its own
+    // favorite state changes, not whenever any favorite changes.
+    final isFavorite = ref.watch(
+      favoriteProvider.select(
+        (favorites) => favorites.value?.contains(recipe.id) ?? false,
+      ),
+    );
+    final prepTime = recipe.prepTimeMinutes;
+    final energy = recipe.nutrition.energyKcal;
+    final summary = [
+      recipe.mealType,
+      if (prepTime != null) '$prepTime mins',
+      if (energy != null) '$energy kcal',
+    ].join(' · ');
     return Material(
       elevation: AppDimensions.itemSpacingSmall,
       borderRadius: BorderRadius.circular(AppDimensions.cornerRadiusMedium),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
-        onTap: () {
-          Navigator.of(context).push(
-            MaterialPageRoute<void>(
-              builder: (context) => RecipeDetailsScreen(recipe: recipe),
-            ),
-          );
-        },
+        onTap: () => context.push(AppRoutes.recipeDetails(recipe.id)),
         child: Ink(
           height: AppDimensions.recipeCardHeight,
           child: Stack(
@@ -91,8 +98,7 @@ class RecipeCard extends ConsumerWidget {
                       ),
                     ),
                     Text(
-                      '${recipe.mealType} · ${recipe.prepTimeMinutes} mins · '
-                      '${recipe.nutrition.energyKcal} kcal',
+                      summary,
                       style: AppTypography.body.copyWith(
                         color: AppColors.surface,
                       ),

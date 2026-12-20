@@ -1,0 +1,1511 @@
+[
+  {
+    "id": "53076",
+    "name": "Bread Omelette",
+    "mealType": "Breakfast",
+    "prepTimeMinutes": 10,
+    "servings": 1,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/hqaejl1695738653.jpg",
+    "nutrition": {
+      "energyKcal": 304,
+      "proteinGrams": 18,
+      "carbohydrateGrams": 31,
+      "fatGrams": 12
+    },
+    "ingredients": [
+      {
+        "name": "Bread",
+        "amount": 2,
+        "unit": "slices"
+      },
+      {
+        "name": "Eggs",
+        "amount": 2,
+        "unit": ""
+      },
+      {
+        "name": "Salt",
+        "amount": 0.5,
+        "unit": "tsp"
+      }
+    ]
+  },
+  {
+    "id": "52965",
+    "name": "Breakfast Potatoes",
+    "mealType": "Breakfast",
+    "prepTimeMinutes": 30,
+    "servings": 2,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/1550441882.jpg",
+    "nutrition": {
+      "energyKcal": 383,
+      "proteinGrams": 9,
+      "carbohydrateGrams": 62,
+      "fatGrams": 11
+    },
+    "ingredients": [
+      {
+        "name": "Potatoes",
+        "amount": 3,
+        "unit": "medium"
+      },
+      {
+        "name": "Olive Oil",
+        "amount": 1,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Bacon",
+        "amount": 2,
+        "unit": "strips"
+      },
+      {
+        "name": "Garlic",
+        "amount": 1,
+        "unit": "clove"
+      },
+      {
+        "name": "Maple Syrup",
+        "amount": 1,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Salt",
+        "amount": 1,
+        "unit": "pinch"
+      },
+      {
+        "name": "Pepper",
+        "amount": 1,
+        "unit": "pinch"
+      },
+      {
+        "name": "Allspice",
+        "amount": null,
+        "unit": "to taste"
+      },
+      {
+        "name": "Parsley",
+        "amount": null,
+        "unit": "to garnish"
+      }
+    ]
+  },
+  {
+    "id": "53225",
+    "name": "Yemeni Lahsa (Shakshuka)",
+    "mealType": "Breakfast",
+    "prepTimeMinutes": 20,
+    "servings": 2,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/30s7vf1763741844.jpg",
+    "nutrition": {
+      "energyKcal": 399,
+      "proteinGrams": 20,
+      "carbohydrateGrams": 10,
+      "fatGrams": 31
+    },
+    "ingredients": [
+      {
+        "name": "Eggs",
+        "amount": 5,
+        "unit": ""
+      },
+      {
+        "name": "Onion",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Tomato",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Olive Oil",
+        "amount": 2,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Allspice",
+        "amount": 0.25,
+        "unit": "tsp"
+      },
+      {
+        "name": "Black Pepper",
+        "amount": 0.25,
+        "unit": "tsp"
+      },
+      {
+        "name": "Liquid Cheese",
+        "amount": 3,
+        "unit": "tbsp"
+      }
+    ]
+  },
+  {
+    "id": "52895",
+    "name": "English Breakfast",
+    "mealType": "Breakfast",
+    "prepTimeMinutes": 25,
+    "servings": 1,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/utxryw1511721587.jpg",
+    "nutrition": {
+      "energyKcal": 915,
+      "proteinGrams": 56,
+      "carbohydrateGrams": 40,
+      "fatGrams": 59
+    },
+    "ingredients": [
+      {
+        "name": "Sausages",
+        "amount": 2,
+        "unit": ""
+      },
+      {
+        "name": "Bacon",
+        "amount": 3,
+        "unit": "rashers"
+      },
+      {
+        "name": "Mushrooms",
+        "amount": 2,
+        "unit": ""
+      },
+      {
+        "name": "Tomatoes",
+        "amount": 2,
+        "unit": ""
+      },
+      {
+        "name": "Black Pudding",
+        "amount": 1,
+        "unit": "slice"
+      },
+      {
+        "name": "Eggs",
+        "amount": 2,
+        "unit": ""
+      },
+      {
+        "name": "Bread",
+        "amount": 1,
+        "unit": "slice"
+      }
+    ]
+  },
+  {
+    "id": "52962",
+    "name": "Salmon Eggs Benedict",
+    "mealType": "Breakfast",
+    "prepTimeMinutes": 25,
+    "servings": 4,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/1550440197.jpg",
+    "nutrition": {
+      "energyKcal": 452,
+      "proteinGrams": 19,
+      "carbohydrateGrams": 13,
+      "fatGrams": 36
+    },
+    "ingredients": [
+      {
+        "name": "Eggs",
+        "amount": 4,
+        "unit": ""
+      },
+      {
+        "name": "English Muffins",
+        "amount": 2,
+        "unit": ""
+      },
+      {
+        "name": "Smoked Salmon",
+        "amount": 8,
+        "unit": "slices"
+      },
+      {
+        "name": "Egg Yolks",
+        "amount": 3,
+        "unit": ""
+      },
+      {
+        "name": "Unsalted Butter",
+        "amount": 125,
+        "unit": "g"
+      },
+      {
+        "name": "White Wine Vinegar",
+        "amount": 40,
+        "unit": "ml"
+      },
+      {
+        "name": "Lemon Juice",
+        "amount": 2,
+        "unit": "tsp"
+      },
+      {
+        "name": "Butter",
+        "amount": null,
+        "unit": "to serve"
+      }
+    ]
+  },
+  {
+    "id": "52855",
+    "name": "Banana Pancakes",
+    "mealType": "Breakfast",
+    "prepTimeMinutes": 15,
+    "servings": 2,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/sywswr1511383814.jpg",
+    "nutrition": {
+      "energyKcal": 276,
+      "proteinGrams": 8,
+      "carbohydrateGrams": 25,
+      "fatGrams": 16
+    },
+    "ingredients": [
+      {
+        "name": "Banana",
+        "amount": 1,
+        "unit": "large"
+      },
+      {
+        "name": "Eggs",
+        "amount": 2,
+        "unit": "medium"
+      },
+      {
+        "name": "Baking Powder",
+        "amount": 1,
+        "unit": "pinch"
+      },
+      {
+        "name": "Vanilla Extract",
+        "amount": null,
+        "unit": "to taste"
+      },
+      {
+        "name": "Oil",
+        "amount": 1,
+        "unit": "tsp"
+      },
+      {
+        "name": "Pecan Nuts",
+        "amount": 25,
+        "unit": "g"
+      },
+      {
+        "name": "Raspberries",
+        "amount": 125,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "id": "53011",
+    "name": "Chicken Quinoa Greek Salad",
+    "mealType": "Lunch",
+    "prepTimeMinutes": 20,
+    "servings": 4,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/k29viq1585565980.jpg",
+    "nutrition": {
+      "energyKcal": 503,
+      "proteinGrams": 35,
+      "carbohydrateGrams": 39,
+      "fatGrams": 23
+    },
+    "ingredients": [
+      {
+        "name": "Quinoa",
+        "amount": 225,
+        "unit": "g"
+      },
+      {
+        "name": "Butter",
+        "amount": 25,
+        "unit": "g"
+      },
+      {
+        "name": "Red Chilli",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Garlic",
+        "amount": 1,
+        "unit": "clove"
+      },
+      {
+        "name": "Chicken Breast",
+        "amount": 400,
+        "unit": "g"
+      },
+      {
+        "name": "Olive Oil",
+        "amount": 2,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Black Olives",
+        "amount": 1,
+        "unit": "handful"
+      },
+      {
+        "name": "Red Onion",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Feta",
+        "amount": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Lemon",
+        "amount": 0.5,
+        "unit": ""
+      },
+      {
+        "name": "Mint",
+        "amount": null,
+        "unit": "to taste"
+      }
+    ]
+  },
+  {
+    "id": "52870",
+    "name": "Chickpea Fajitas",
+    "mealType": "Lunch",
+    "prepTimeMinutes": 30,
+    "servings": 2,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/tvtxpq1511464705.jpg",
+    "nutrition": {
+      "energyKcal": 572,
+      "proteinGrams": 14,
+      "carbohydrateGrams": 57,
+      "fatGrams": 32
+    },
+    "ingredients": [
+      {
+        "name": "Chickpeas",
+        "amount": 400,
+        "unit": "g"
+      },
+      {
+        "name": "Olive Oil",
+        "amount": 1,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Paprika",
+        "amount": 1,
+        "unit": "pinch"
+      },
+      {
+        "name": "Tomatoes",
+        "amount": 2,
+        "unit": "small"
+      },
+      {
+        "name": "Red Onion",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Red Wine Vinegar",
+        "amount": 2,
+        "unit": "tsp"
+      },
+      {
+        "name": "Avocado",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Lime",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Sour Cream",
+        "amount": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Harissa",
+        "amount": 2,
+        "unit": "tsp"
+      },
+      {
+        "name": "Corn Tortillas",
+        "amount": 4,
+        "unit": ""
+      },
+      {
+        "name": "Coriander",
+        "amount": null,
+        "unit": "to serve"
+      }
+    ]
+  },
+  {
+    "id": "53091",
+    "name": "Falafel Pita Sandwich with Tahini Sauce",
+    "mealType": "Lunch",
+    "prepTimeMinutes": 15,
+    "servings": 6,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/ae6clc1760524712.jpg",
+    "nutrition": {
+      "energyKcal": 348,
+      "proteinGrams": 12,
+      "carbohydrateGrams": 48,
+      "fatGrams": 12
+    },
+    "ingredients": [
+      {
+        "name": "Falafel",
+        "amount": 12,
+        "unit": ""
+      },
+      {
+        "name": "Tahini",
+        "amount": 0.25,
+        "unit": "cup"
+      },
+      {
+        "name": "Water",
+        "amount": 0.25,
+        "unit": "cup"
+      },
+      {
+        "name": "Lemon Juice",
+        "amount": 2,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Garlic",
+        "amount": 2,
+        "unit": "cloves"
+      },
+      {
+        "name": "Paprika",
+        "amount": 0.25,
+        "unit": "tsp"
+      },
+      {
+        "name": "Pita Bread",
+        "amount": 6,
+        "unit": ""
+      },
+      {
+        "name": "Lettuce",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Tomato",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Cucumber",
+        "amount": 0.5,
+        "unit": ""
+      },
+      {
+        "name": "Dill Pickle",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Red Onion",
+        "amount": 0.25,
+        "unit": ""
+      },
+      {
+        "name": "Harissa",
+        "amount": 3,
+        "unit": "tsp"
+      }
+    ]
+  },
+  {
+    "id": "52841",
+    "name": "Creamy Tomato Soup",
+    "mealType": "Lunch",
+    "prepTimeMinutes": 45,
+    "servings": 6,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/stpuws1511191310.jpg",
+    "nutrition": {
+      "energyKcal": 294,
+      "proteinGrams": 8,
+      "carbohydrateGrams": 43,
+      "fatGrams": 10
+    },
+    "ingredients": [
+      {
+        "name": "Olive Oil",
+        "amount": 3,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Onions",
+        "amount": 2,
+        "unit": ""
+      },
+      {
+        "name": "Celery",
+        "amount": 2,
+        "unit": "sticks"
+      },
+      {
+        "name": "Carrots",
+        "amount": 300,
+        "unit": "g"
+      },
+      {
+        "name": "Potatoes",
+        "amount": 500,
+        "unit": "g"
+      },
+      {
+        "name": "Bay Leaves",
+        "amount": 4,
+        "unit": ""
+      },
+      {
+        "name": "Tomato Puree",
+        "amount": 5,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Sugar",
+        "amount": 2,
+        "unit": "tbsp"
+      },
+      {
+        "name": "White Vinegar",
+        "amount": 2,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Chopped Tomatoes",
+        "amount": 1,
+        "unit": "kg"
+      },
+      {
+        "name": "Passata",
+        "amount": 500,
+        "unit": "g"
+      },
+      {
+        "name": "Vegetable Stock Cubes",
+        "amount": 3,
+        "unit": ""
+      },
+      {
+        "name": "Whole Milk",
+        "amount": 400,
+        "unit": "ml"
+      }
+    ]
+  },
+  {
+    "id": "52777",
+    "name": "Mediterranean Pasta Salad",
+    "mealType": "Lunch",
+    "prepTimeMinutes": 20,
+    "servings": 4,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/wvqpwt1468339226.jpg",
+    "nutrition": {
+      "energyKcal": 607,
+      "proteinGrams": 33,
+      "carbohydrateGrams": 67,
+      "fatGrams": 23
+    },
+    "ingredients": [
+      {
+        "name": "Mozzarella Balls",
+        "amount": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Baby Plum Tomatoes",
+        "amount": 250,
+        "unit": "g"
+      },
+      {
+        "name": "Fresh Basil",
+        "amount": 1,
+        "unit": "bunch"
+      },
+      {
+        "name": "Farfalle",
+        "amount": 350,
+        "unit": "g"
+      },
+      {
+        "name": "Extra Virgin Olive Oil",
+        "amount": 3,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Green Olives",
+        "amount": 40,
+        "unit": "g"
+      },
+      {
+        "name": "Tuna",
+        "amount": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Salt",
+        "amount": null,
+        "unit": "to taste"
+      },
+      {
+        "name": "Pepper",
+        "amount": null,
+        "unit": "to taste"
+      }
+    ]
+  },
+  {
+    "id": "53372",
+    "name": "Chinese Tomato Egg Stir Fry",
+    "mealType": "Lunch",
+    "prepTimeMinutes": 20,
+    "servings": 3,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/rwvw8q1765660071.jpg",
+    "nutrition": {
+      "energyKcal": 351,
+      "proteinGrams": 15,
+      "carbohydrateGrams": 39,
+      "fatGrams": 15
+    },
+    "ingredients": [
+      {
+        "name": "Plum Tomatoes",
+        "amount": 450,
+        "unit": "g"
+      },
+      {
+        "name": "Vegetable Oil",
+        "amount": 1,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Eggs",
+        "amount": 5,
+        "unit": "large"
+      },
+      {
+        "name": "Sesame Oil",
+        "amount": 1,
+        "unit": "tsp"
+      },
+      {
+        "name": "Chicken Bouillon Powder",
+        "amount": 2,
+        "unit": "tsp"
+      },
+      {
+        "name": "Sugar",
+        "amount": 2,
+        "unit": "tsp"
+      },
+      {
+        "name": "Pepper",
+        "amount": 0.5,
+        "unit": "tsp"
+      },
+      {
+        "name": "Salt",
+        "amount": 0.25,
+        "unit": "tsp"
+      },
+      {
+        "name": "Spring Onion",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Jasmine Rice",
+        "amount": 2,
+        "unit": "cups"
+      }
+    ]
+  },
+  {
+    "id": "52982",
+    "name": "Spaghetti alla Carbonara",
+    "mealType": "Dinner",
+    "prepTimeMinutes": 20,
+    "servings": 4,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/llcbn01574260722.jpg",
+    "nutrition": {
+      "energyKcal": 567,
+      "proteinGrams": 23,
+      "carbohydrateGrams": 58,
+      "fatGrams": 27
+    },
+    "ingredients": [
+      {
+        "name": "Spaghetti",
+        "amount": 320,
+        "unit": "g"
+      },
+      {
+        "name": "Egg Yolks",
+        "amount": 6,
+        "unit": ""
+      },
+      {
+        "name": "Bacon",
+        "amount": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Pecorino",
+        "amount": 50,
+        "unit": "g"
+      },
+      {
+        "name": "Salt",
+        "amount": null,
+        "unit": "to taste"
+      },
+      {
+        "name": "Black Pepper",
+        "amount": null,
+        "unit": "to taste"
+      }
+    ]
+  },
+  {
+    "id": "52773",
+    "name": "Honey Teriyaki Salmon",
+    "mealType": "Dinner",
+    "prepTimeMinutes": 20,
+    "servings": 3,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/xxyupu1468262513.jpg",
+    "nutrition": {
+      "energyKcal": 431,
+      "proteinGrams": 34,
+      "carbohydrateGrams": 4,
+      "fatGrams": 31
+    },
+    "ingredients": [
+      {
+        "name": "Salmon",
+        "amount": 450,
+        "unit": "g"
+      },
+      {
+        "name": "Olive Oil",
+        "amount": 1,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Soy Sauce",
+        "amount": 2,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Sake",
+        "amount": 2,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Sesame Seeds",
+        "amount": 4,
+        "unit": "tbsp"
+      }
+    ]
+  },
+  {
+    "id": "53366",
+    "name": "Beef and Broccoli Stir-Fry",
+    "mealType": "Dinner",
+    "prepTimeMinutes": 30,
+    "servings": 4,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/m0p0j81765568742.jpg",
+    "nutrition": {
+      "energyKcal": 346,
+      "proteinGrams": 27,
+      "carbohydrateGrams": 10,
+      "fatGrams": 22
+    },
+    "ingredients": [
+      {
+        "name": "Sirloin Steak",
+        "amount": 450,
+        "unit": "g"
+      },
+      {
+        "name": "Broccoli",
+        "amount": 450,
+        "unit": "g"
+      },
+      {
+        "name": "Soy Sauce",
+        "amount": 4,
+        "unit": "tsp"
+      },
+      {
+        "name": "Dry Sherry",
+        "amount": 2,
+        "unit": "tsp"
+      },
+      {
+        "name": "Cornstarch",
+        "amount": 1.5,
+        "unit": "tsp"
+      },
+      {
+        "name": "Oyster Sauce",
+        "amount": 2,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Chicken Stock",
+        "amount": 0.25,
+        "unit": "cup"
+      },
+      {
+        "name": "Cooking Oil",
+        "amount": 2,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Garlic",
+        "amount": 2,
+        "unit": "cloves"
+      },
+      {
+        "name": "Water",
+        "amount": 1,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Black Pepper",
+        "amount": 1,
+        "unit": "pinch"
+      }
+    ]
+  },
+  {
+    "id": "52834",
+    "name": "Beef Stroganoff",
+    "mealType": "Dinner",
+    "prepTimeMinutes": 30,
+    "servings": 4,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/svprys1511176755.jpg",
+    "nutrition": {
+      "energyKcal": 418,
+      "proteinGrams": 30,
+      "carbohydrateGrams": 7,
+      "fatGrams": 30
+    },
+    "ingredients": [
+      {
+        "name": "Olive Oil",
+        "amount": 1,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Onion",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Garlic",
+        "amount": 1,
+        "unit": "clove"
+      },
+      {
+        "name": "Butter",
+        "amount": 1,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Mushrooms",
+        "amount": 250,
+        "unit": "g"
+      },
+      {
+        "name": "Beef Fillet",
+        "amount": 500,
+        "unit": "g"
+      },
+      {
+        "name": "Plain Flour",
+        "amount": 1,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Creme Fraiche",
+        "amount": 150,
+        "unit": "g"
+      },
+      {
+        "name": "English Mustard",
+        "amount": 1,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Beef Stock",
+        "amount": 100,
+        "unit": "ml"
+      },
+      {
+        "name": "Parsley",
+        "amount": null,
+        "unit": "to garnish"
+      }
+    ]
+  },
+  {
+    "id": "52775",
+    "name": "Vegan Lasagna",
+    "mealType": "Dinner",
+    "prepTimeMinutes": 60,
+    "servings": 4,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/rvxxuy1468312893.jpg",
+    "nutrition": {
+      "energyKcal": 486,
+      "proteinGrams": 22,
+      "carbohydrateGrams": 77,
+      "fatGrams": 10
+    },
+    "ingredients": [
+      {
+        "name": "Lentils",
+        "amount": 1,
+        "unit": "cup"
+      },
+      {
+        "name": "Carrot",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Onion",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Zucchini",
+        "amount": 1,
+        "unit": "small"
+      },
+      {
+        "name": "Spinach",
+        "amount": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Lasagne Sheets",
+        "amount": 10,
+        "unit": ""
+      },
+      {
+        "name": "Vegan Butter",
+        "amount": 35,
+        "unit": "g"
+      },
+      {
+        "name": "Flour",
+        "amount": 4,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Soya Milk",
+        "amount": 300,
+        "unit": "ml"
+      },
+      {
+        "name": "Mustard",
+        "amount": 1.5,
+        "unit": "tsp"
+      },
+      {
+        "name": "Vinegar",
+        "amount": 1,
+        "unit": "tsp"
+      },
+      {
+        "name": "Coriander",
+        "amount": null,
+        "unit": "to taste"
+      }
+    ]
+  },
+  {
+    "id": "52785",
+    "name": "Dal Fry",
+    "mealType": "Dinner",
+    "prepTimeMinutes": 40,
+    "servings": 4,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/wuxrtu1483564410.jpg",
+    "nutrition": {
+      "energyKcal": 279,
+      "proteinGrams": 11,
+      "carbohydrateGrams": 34,
+      "fatGrams": 11
+    },
+    "ingredients": [
+      {
+        "name": "Toor Dal",
+        "amount": 1,
+        "unit": "cup"
+      },
+      {
+        "name": "Water",
+        "amount": 2.5,
+        "unit": "cups"
+      },
+      {
+        "name": "Salt",
+        "amount": 1.5,
+        "unit": "tsp"
+      },
+      {
+        "name": "Turmeric",
+        "amount": 0.25,
+        "unit": "tsp"
+      },
+      {
+        "name": "Ghee",
+        "amount": 3,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Chopped Tomatoes",
+        "amount": 1,
+        "unit": "cup"
+      },
+      {
+        "name": "Cumin Seeds",
+        "amount": 0.5,
+        "unit": "tsp"
+      },
+      {
+        "name": "Mustard Seeds",
+        "amount": 0.5,
+        "unit": "tsp"
+      },
+      {
+        "name": "Bay Leaves",
+        "amount": 2,
+        "unit": ""
+      },
+      {
+        "name": "Green Chilli",
+        "amount": 1,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Ginger",
+        "amount": 2,
+        "unit": "tsp"
+      },
+      {
+        "name": "Cilantro",
+        "amount": 2,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Red Pepper",
+        "amount": 0.5,
+        "unit": "tsp"
+      },
+      {
+        "name": "Sugar",
+        "amount": 1,
+        "unit": "tsp"
+      },
+      {
+        "name": "Garam Masala",
+        "amount": 0.25,
+        "unit": "tsp"
+      }
+    ]
+  },
+  {
+    "id": "52959",
+    "name": "Baked Salmon with Fennel & Tomatoes",
+    "mealType": "Dinner",
+    "prepTimeMinutes": 35,
+    "servings": 2,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/1548772327.jpg",
+    "nutrition": {
+      "energyKcal": 509,
+      "proteinGrams": 39,
+      "carbohydrateGrams": 14,
+      "fatGrams": 33
+    },
+    "ingredients": [
+      {
+        "name": "Fennel",
+        "amount": 2,
+        "unit": "medium"
+      },
+      {
+        "name": "Parsley",
+        "amount": 2,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Lemon",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Cherry Tomatoes",
+        "amount": 175,
+        "unit": "g"
+      },
+      {
+        "name": "Olive Oil",
+        "amount": 1,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Salmon",
+        "amount": 350,
+        "unit": "g"
+      },
+      {
+        "name": "Black Olives",
+        "amount": null,
+        "unit": "to serve"
+      }
+    ]
+  },
+  {
+    "id": "53367",
+    "name": "Chicken Fried Rice",
+    "mealType": "Dinner",
+    "prepTimeMinutes": 30,
+    "servings": 4,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/wuyd2h1765655837.jpg",
+    "nutrition": {
+      "energyKcal": 533,
+      "proteinGrams": 33,
+      "carbohydrateGrams": 53,
+      "fatGrams": 21
+    },
+    "ingredients": [
+      {
+        "name": "Chicken Thighs",
+        "amount": 450,
+        "unit": "g"
+      },
+      {
+        "name": "Salt",
+        "amount": 1,
+        "unit": "tsp"
+      },
+      {
+        "name": "Canola Oil",
+        "amount": 3,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Eggs",
+        "amount": 3,
+        "unit": "large"
+      },
+      {
+        "name": "Onion",
+        "amount": 0.67,
+        "unit": "cup"
+      },
+      {
+        "name": "Garlic",
+        "amount": 2,
+        "unit": "cloves"
+      },
+      {
+        "name": "Ground Ginger",
+        "amount": 2,
+        "unit": "tsp"
+      },
+      {
+        "name": "Carrot",
+        "amount": 1,
+        "unit": "large"
+      },
+      {
+        "name": "Peas",
+        "amount": 0.67,
+        "unit": "cup"
+      },
+      {
+        "name": "Jasmine Rice",
+        "amount": 4,
+        "unit": "cups"
+      },
+      {
+        "name": "Scallions",
+        "amount": 2,
+        "unit": ""
+      },
+      {
+        "name": "Chinese Five Spice",
+        "amount": 0.5,
+        "unit": "tsp"
+      },
+      {
+        "name": "Soy Sauce",
+        "amount": 2.5,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Sesame Oil",
+        "amount": 1,
+        "unit": "tsp"
+      }
+    ]
+  },
+  {
+    "id": "52893",
+    "name": "Apple & Blackberry Crumble",
+    "mealType": "Dessert",
+    "prepTimeMinutes": 40,
+    "servings": 4,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/xvsurr1511719182.jpg",
+    "nutrition": {
+      "energyKcal": 415,
+      "proteinGrams": 3,
+      "carbohydrateGrams": 58,
+      "fatGrams": 19
+    },
+    "ingredients": [
+      {
+        "name": "Plain Flour",
+        "amount": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Caster Sugar",
+        "amount": 60,
+        "unit": "g"
+      },
+      {
+        "name": "Butter",
+        "amount": 90,
+        "unit": "g"
+      },
+      {
+        "name": "Braeburn Apples",
+        "amount": 300,
+        "unit": "g"
+      },
+      {
+        "name": "Demerara Sugar",
+        "amount": 30,
+        "unit": "g"
+      },
+      {
+        "name": "Blackberries",
+        "amount": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Cinnamon",
+        "amount": 0.25,
+        "unit": "tsp"
+      },
+      {
+        "name": "Ice Cream",
+        "amount": null,
+        "unit": "to serve"
+      }
+    ]
+  },
+  {
+    "id": "52794",
+    "name": "Vegan Chocolate Cake",
+    "mealType": "Dessert",
+    "prepTimeMinutes": 45,
+    "servings": 8,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/qxutws1486978099.jpg",
+    "nutrition": {
+      "energyKcal": 134,
+      "proteinGrams": 3,
+      "carbohydrateGrams": 26,
+      "fatGrams": 2
+    },
+    "ingredients": [
+      {
+        "name": "Self-raising Flour",
+        "amount": 1.25,
+        "unit": "cups"
+      },
+      {
+        "name": "Coconut Sugar",
+        "amount": 0.5,
+        "unit": "cup"
+      },
+      {
+        "name": "Raw Cacao",
+        "amount": 0.33,
+        "unit": "cup"
+      },
+      {
+        "name": "Baking Powder",
+        "amount": 1,
+        "unit": "tsp"
+      },
+      {
+        "name": "Flax Eggs",
+        "amount": 2,
+        "unit": ""
+      },
+      {
+        "name": "Almond Milk",
+        "amount": 0.5,
+        "unit": "cup"
+      },
+      {
+        "name": "Vanilla",
+        "amount": 1,
+        "unit": "tsp"
+      },
+      {
+        "name": "Boiling Water",
+        "amount": 0.5,
+        "unit": "cup"
+      }
+    ]
+  },
+  {
+    "id": "53111",
+    "name": "Anzac Biscuits",
+    "mealType": "Dessert",
+    "prepTimeMinutes": 35,
+    "servings": 20,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/q47rkb1762324620.jpg",
+    "nutrition": {
+      "energyKcal": 119,
+      "proteinGrams": 1,
+      "carbohydrateGrams": 13,
+      "fatGrams": 7
+    },
+    "ingredients": [
+      {
+        "name": "Porridge Oats",
+        "amount": 85,
+        "unit": "g"
+      },
+      {
+        "name": "Desiccated Coconut",
+        "amount": 85,
+        "unit": "g"
+      },
+      {
+        "name": "Plain Flour",
+        "amount": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Caster Sugar",
+        "amount": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Butter",
+        "amount": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Golden Syrup",
+        "amount": 1,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Bicarbonate of Soda",
+        "amount": 1,
+        "unit": "tsp"
+      }
+    ]
+  },
+  {
+    "id": "52897",
+    "name": "Carrot Cake",
+    "mealType": "Dessert",
+    "prepTimeMinutes": 75,
+    "servings": 16,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/vrspxv1511722107.jpg",
+    "nutrition": {
+      "energyKcal": 659,
+      "proteinGrams": 7,
+      "carbohydrateGrams": 61,
+      "fatGrams": 43
+    },
+    "ingredients": [
+      {
+        "name": "Vegetable Oil",
+        "amount": 450,
+        "unit": "ml"
+      },
+      {
+        "name": "Plain Flour",
+        "amount": 400,
+        "unit": "g"
+      },
+      {
+        "name": "Bicarbonate of Soda",
+        "amount": 2,
+        "unit": "tsp"
+      },
+      {
+        "name": "Sugar",
+        "amount": 550,
+        "unit": "ml"
+      },
+      {
+        "name": "Eggs",
+        "amount": 5,
+        "unit": ""
+      },
+      {
+        "name": "Salt",
+        "amount": 0.5,
+        "unit": "tsp"
+      },
+      {
+        "name": "Cinnamon",
+        "amount": 2,
+        "unit": "tsp"
+      },
+      {
+        "name": "Carrots",
+        "amount": 500,
+        "unit": "g"
+      },
+      {
+        "name": "Walnuts",
+        "amount": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Cream Cheese",
+        "amount": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Caster Sugar",
+        "amount": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Butter",
+        "amount": 100,
+        "unit": "g"
+      }
+    ]
+  }
+]

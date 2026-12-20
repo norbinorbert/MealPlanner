@@ -34,4 +34,7 @@ abstract final class AppDimensions {
   static const double recipeArtworkHeightFactor = 0.48;
   static const double recipeSheetTopFactor = 0.39;
   static const double toolbarHeight = 64;
+  static const double refreshIndicatorHeight = 2;
+  static const double mealTypeColumnWidth = 82;
+  static const double quantityFieldWidth = 96;
 }
